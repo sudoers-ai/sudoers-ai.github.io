@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Gerar o site (sem o e-mail do Mestre: só o mestre.json, que é público)
+      - name: Gerar o site, sem o e-mail do Mestre (só o mestre.json, que é público)
         working-directory: app
         run: python3 -m jornada.site --mestre ../mestre.json --saida ../_site --fontes "${{ runner.temp }}/fontes"
       - uses: actions/configure-pages@v5
