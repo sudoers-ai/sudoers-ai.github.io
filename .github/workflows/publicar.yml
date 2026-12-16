@@ -1,0 +1,43 @@
+name: Publicar o site da Jornada
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 9 * * *"   # todo dia, 6h de Brasília: pega os roteiros novos das disciplinas
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: O jornada_app (o gerador do site)
+        uses: actions/checkout@v4
+        with:
+          repository: sudoers-ai/jornada_app
+          path: app
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerar o site (sem o e-mail do Mestre: só o mestre.json, que é público)
+        working-directory: app
+        run: python3 -m jornada.site --mestre ../mestre.json --saida ../_site --fontes "${{ runner.temp }}/fontes"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: publicar
+        uses: actions/deploy-pages@v4
