@@ -1,0 +1,33 @@
+{
+  "versao": 1,
+  "atualizado_em": "2026-12-17",
+  "herois": [
+    {
+      "codigo": "LIGA-AAAAAA",
+      "nome": "Aurora",
+      "titulo": "Guardião Sênior",
+      "github": "aurora",
+      "padrinho": null,
+      "selo": "SELO0001",
+      "desde": "2026-12-16"
+    },
+    {
+      "codigo": "LIGA-BBBBBB",
+      "nome": "Breno",
+      "titulo": "Guardião Pleno",
+      "github": "breno",
+      "padrinho": "LIGA-AAAAAA",
+      "selo": "SELO0002",
+      "desde": "2026-12-17"
+    },
+    {
+      "codigo": "LIGA-CCCCCC",
+      "nome": "Celina",
+      "titulo": "Guardião Júnior",
+      "github": null,
+      "padrinho": "LIGA-AAAAAA",
+      "selo": "SELO0003",
+      "desde": "2026-12-17"
+    }
+  ]
+}

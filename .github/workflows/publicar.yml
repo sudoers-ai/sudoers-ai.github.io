@@ -32,9 +32,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Gerar o site, sem o e-mail do Mestre (só o mestre.json, que é público)
+      - name: Gerar o site (usa o heroi.json quando existe, para a página de um Herói do fork)
         working-directory: app
-        run: python3 -m jornada.site --mestre ../mestre.json --saida ../_site --fontes "${{ runner.temp }}/fontes"
+        run: |
+          if [ -f ../heroi.json ]; then
+            python3 -m jornada.site --mestre ../mestre.json --heroi ../heroi.json --saida ../_site --fontes "${{ runner.temp }}/fontes"
+          else
+            python3 -m jornada.site --mestre ../mestre.json --saida ../_site --fontes "${{ runner.temp }}/fontes"
+          fi
+          # o herois.json da raiz tem de ir junto: o Pages publica só o _site, e a Galeria o lê em /herois.json
+          if [ -f ../herois.json ]; then cp ../herois.json ../_site/herois.json; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
