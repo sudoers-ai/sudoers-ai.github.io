@@ -25,6 +25,8 @@
     {
       "codigo": "LIGA-CCCCCC",
       "nome": "Celina",
+      "titulo": "Guardião Júnior",
+      "github": "celina",
       "padrinho": "LIGA-AAAAAA",
       "status": "aluno",
       "desde": "2026-12-17"
@@ -32,6 +34,7 @@
     {
       "codigo": "LIGA-DDDDDD",
       "nome": "Dário",
+      "github": "dario",
       "padrinho": null,
       "status": "aluno",
       "desde": "2026-12-17"

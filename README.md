@@ -51,16 +51,17 @@ dono aprova. Não o edite à mão aqui. O formato (que o Cogno mantém):
     { "codigo": "LIGA-XXXXXX", "nome": "nome de herói", "status": "heroi",
       "titulo": "um título da Liga", "github": "usuario", "padrinho": "LIGA-… ou null na raiz",
       "selo": "8 caracteres", "desde": "AAAA-MM-DD" },
-    { "codigo": "LIGA-YYYYYY", "nome": "nome de herói", "status": "aluno",
-      "padrinho": "LIGA-… ou null", "desde": "AAAA-MM-DD" }
+    { "codigo": "LIGA-YYYYYY", "nome": "nome de herói", "status": "aluno", "titulo": "um título da Liga",
+      "github": "usuario", "padrinho": "LIGA-… ou null", "desde": "AAAA-MM-DD" }
   ]
 }
 ```
 
-O campo `status` é `heroi` ou `aluno`. O Cogno lista um **aluno** (que aceitar) só com `codigo`, `nome` de
-herói, `padrinho` e `status`; um **Herói** leva também `titulo`, `github` e `selo`. O `selo` tem 8
-caracteres que só o Cogno reconhece: a página mostra «Selo XXXXXXXX: confira com o Cogno». A Galeria dos
-Heróis mostra só quem tem `status: "heroi"`. O `herois.exemplo.json` deste repositório é só para os testes;
+O campo `status` é `heroi` ou `aluno`. O Cogno inclui no **aluno** os campos `codigo`, `nome` de herói,
+`titulo`, `padrinho`, `status` e `github` (quando informado); um **Herói** leva também o `selo`. O `github` é
+o que prova a página: em qualquer estado, a página só é reconhecida se o `github` do registro for o dono do
+fork. O `selo` tem 8 caracteres que só o Cogno reconhece: a página mostra «Selo XXXXXXXX: confira com o
+Cogno». A Galeria dos Heróis mostra só quem tem `status: "heroi"`. O `herois.exemplo.json` deste repositório é só para os testes;
 o site não o usa.
 
 ## Crie a sua página
@@ -69,12 +70,15 @@ Qualquer pessoa da Liga pode ter a própria página, igual à do site, por um **
 página mostra um de quatro estados, conforme o `herois.json` do Cogno e o dono do fork (o `<usuario>` de
 `<usuario>.github.io`):
 
+Em todos os estados, o `github` do registro precisa ser o dono do fork; sem isso, a página é «não reconhecida».
+
 - **✓ Herói validado pelo Cogno** — `status: "heroi"` e o `github` do registro é o dono do fork. Mostra o
   título do registro e a linhagem até Sudoers.
-- **Aluno da Liga · afilhado de <padrinho>** — `status: "aluno"` com padrinho. Mostra a linhagem até Sudoers.
-- **Aluno da Liga · sem padrinho** — `status: "aluno"` sem padrinho.
+- **Aluno da Liga · afilhado de <padrinho>** — `status: "aluno"`, `github` do dono e com padrinho. Mostra a
+  linhagem até Sudoers e o título do registro, se houver.
+- **Aluno da Liga · sem padrinho** — `status: "aluno"`, `github` do dono e sem padrinho.
 - **Página não reconhecida pela Liga** — o código não está no `herois.json`, ou o `github` do registro é de
-  outra pessoa.
+  outra pessoa (ou falta). Só o estado de Herói mostra «Herói» e título declarado.
 
 Passo a passo:
 
