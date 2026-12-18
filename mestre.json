@@ -20,5 +20,52 @@
       "token": "CERT-BBD501-7ZZZ-W2QB-26W"
     }
   ],
-  "resiliencia": 0
+  "resiliencia": 0,
+  "curriculo": {
+    "fonte": "LinkedIn",
+    "link": "https://www.linkedin.com/in/aquinovale/",
+    "nota": "Leitura do currículo no LinkedIn, não medição da Jornada.",
+    "jornadas": [
+      {
+        "perfil": "Fundamentos (SQL, Python e Git)",
+        "nivel": "Sênior",
+        "evidencias": ""
+      },
+      {
+        "perfil": "DBRE",
+        "nivel": "Sênior",
+        "evidencias": "DBA PostgreSQL desde 2011, certificação Postgres Plus, PostGIS, MySQL e PostgreSQL em produção, Cassandra e HBase, ensino de NoSQL e de tuning."
+      },
+      {
+        "perfil": "Data Engineer",
+        "nivel": "Sênior",
+        "evidencias": "Ecossistema Hadoop, Kafka e Spark; liderança de Data Warehouse em Snowflake; gestão de engenharia; livro sobre Hadoop."
+      },
+      {
+        "perfil": "Machine Learning e MLOps",
+        "nivel": "Sênior",
+        "evidencias": "Migração de 22 modelos entre nuvens, MLflow, monitoramento de drift, retreino e serving; ensino de MLOps."
+      },
+      {
+        "perfil": "Analytics Engineer",
+        "nivel": "Pleno a Sênior",
+        "evidencias": "Plataforma analítica, governança e LGPD."
+      },
+      {
+        "perfil": "Data Scientist",
+        "nivel": "Pleno",
+        "evidencias": "MBA em Big Data e Data Science; coordenação de MBA."
+      }
+    ],
+    "alem": [
+      {
+        "tema": "Agentes de IA e IA generativa",
+        "evidencias": "criador do Cogno; RAG com fonte citada."
+      },
+      {
+        "tema": "Ensino e liderança",
+        "evidencias": "mais de 4.000 alunos; coordenação de dois MBAs."
+      }
+    ]
+  }
 }
