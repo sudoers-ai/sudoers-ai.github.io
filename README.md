@@ -69,7 +69,7 @@ Cada Herói validado pode ter a própria página, igual à do site, por um **for
    ```json
    {
      "nome": "seu nome de herói",
-     "titulo": "um título da Liga (um dos certificados)",
+     "titulo": "Guardião Sênior",
      "brasao": { "emblema": 0, "cor": 0 },
      "frase": "até 80 caracteres",
      "codigo": "LIGA-XXXXXX",
@@ -77,15 +77,19 @@ Cada Herói validado pode ter a própria página, igual à do site, por um **for
    }
    ```
 
+   O `titulo` é um dos títulos da Liga: Recruta, Guardião Iniciante, Guardião Júnior, Guardião Pleno,
+   Guardião Sênior, Mestre da jornada ou Mestre dos Dados (não o nome de uma disciplina).
+
 3. **Preencha o `mestre.json`** com o seu progresso (é de onde a página o lê, igual ao do Mestre). Na sua
    máquina, com a Jornada instalada e o seu cadastro:
 
    ```bash
    cd ~/.local/share/jornada
-   JORNADA_CONFIG=<pasta com o seu cadastro> python3 -m jornada.site --exportar-mestre mestre.json
+   JORNADA_CONFIG=<pasta com o seu cadastro> python3 -m jornada.site --exportar-mestre mestre.json --heroi
    ```
 
-   Troque o `mestre.json` do fork por esse.
+   O `--heroi` aqui faz a exportação sair **sem o token dos certificados e sem o nome do cadastro** (o seu
+   nome de herói vem do `heroi.json`). Troque o `mestre.json` do fork por esse.
 4. **Ligue o GitHub Pages** do fork (Settings → Pages → GitHub Actions). O workflow usa o `heroi.json` quando
    ele existe; sem ele, publica o site normal da Liga.
 5. **Mande o link** (`https://<seu-usuario>.github.io/`) ao Cogno. Quando o seu código estiver no

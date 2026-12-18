@@ -5,7 +5,7 @@
     {
       "codigo": "LIGA-AAAAAA",
       "nome": "Aurora",
-      "titulo": "SQL do zero",
+      "titulo": "Guardião Sênior",
       "github": "aurora",
       "padrinho": null,
       "selo": "SELO0001",
@@ -14,7 +14,7 @@
     {
       "codigo": "LIGA-BBBBBB",
       "nome": "Breno",
-      "titulo": "Machine Learning",
+      "titulo": "Guardião Pleno",
       "github": "breno",
       "padrinho": "LIGA-AAAAAA",
       "selo": "SELO0002",
@@ -23,7 +23,7 @@
     {
       "codigo": "LIGA-CCCCCC",
       "nome": "Celina",
-      "titulo": "Modelagem de Dados",
+      "titulo": "Guardião Júnior",
       "github": null,
       "padrinho": "LIGA-AAAAAA",
       "selo": "SELO0003",
