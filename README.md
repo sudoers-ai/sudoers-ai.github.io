@@ -78,7 +78,9 @@ Cada Herói validado pode ter a própria página, igual à do site, por um **for
    ```
 
    O `titulo` é um dos títulos da Liga: Recruta, Guardião Iniciante, Guardião Júnior, Guardião Pleno,
-   Guardião Sênior, Mestre da jornada ou Mestre dos Dados (não o nome de uma disciplina).
+   Guardião Sênior, Mestre da jornada ou Mestre dos Dados (não o nome de uma disciplina). Ele só aparece
+   enquanto a página está «declarada»: quem sobe o título de alguém é só o Cogno, então, assim que a página
+   é validada, o título mostrado passa a ser o do registro (`herois.json`), não o do seu `heroi.json`.
 
 3. **Preencha o `mestre.json`** com o seu progresso (é de onde a página o lê, igual ao do Mestre). Na sua
    máquina, com a Jornada instalada e o seu cadastro:
