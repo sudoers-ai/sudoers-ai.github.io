@@ -48,19 +48,35 @@ dono aprova. Não o edite à mão aqui. O formato (que o Cogno mantém):
   "versao": 1,
   "atualizado_em": "AAAA-MM-DD",
   "herois": [
-    { "codigo": "LIGA-XXXXXX", "nome": "nome de herói", "titulo": "um título da Liga",
-      "github": "usuario ou ausente", "padrinho": "LIGA-… ou null na raiz", "selo": "8 caracteres",
-      "desde": "AAAA-MM-DD" }
+    { "codigo": "LIGA-XXXXXX", "nome": "nome de herói", "status": "heroi",
+      "titulo": "um título da Liga", "github": "usuario", "padrinho": "LIGA-… ou null na raiz",
+      "selo": "8 caracteres", "desde": "AAAA-MM-DD" },
+    { "codigo": "LIGA-YYYYYY", "nome": "nome de herói", "status": "aluno",
+      "padrinho": "LIGA-… ou null", "desde": "AAAA-MM-DD" }
   ]
 }
 ```
 
-O `selo` tem 8 caracteres que só o Cogno reconhece: a página mostra «Selo XXXXXXXX: confira com o Cogno».
-O `herois.exemplo.json` deste repositório é só para os testes; o site não o usa.
+O campo `status` é `heroi` ou `aluno`. O Cogno lista um **aluno** (que aceitar) só com `codigo`, `nome` de
+herói, `padrinho` e `status`; um **Herói** leva também `titulo`, `github` e `selo`. O `selo` tem 8
+caracteres que só o Cogno reconhece: a página mostra «Selo XXXXXXXX: confira com o Cogno». A Galeria dos
+Heróis mostra só quem tem `status: "heroi"`. O `herois.exemplo.json` deste repositório é só para os testes;
+o site não o usa.
 
-## Crie sua página de Herói
+## Crie a sua página
 
-Cada Herói validado pode ter a própria página, igual à do site, por um **fork**:
+Qualquer pessoa da Liga pode ter a própria página, igual à do site, por um **fork** — não só os Heróis. A
+página mostra um de quatro estados, conforme o `herois.json` do Cogno e o dono do fork (o `<usuario>` de
+`<usuario>.github.io`):
+
+- **✓ Herói validado pelo Cogno** — `status: "heroi"` e o `github` do registro é o dono do fork. Mostra o
+  título do registro e a linhagem até Sudoers.
+- **Aluno da Liga · afilhado de <padrinho>** — `status: "aluno"` com padrinho. Mostra a linhagem até Sudoers.
+- **Aluno da Liga · sem padrinho** — `status: "aluno"` sem padrinho.
+- **Página não reconhecida pela Liga** — o código não está no `herois.json`, ou o `github` do registro é de
+  outra pessoa.
+
+Passo a passo:
 
 1. **Faça o fork** deste repositório com o nome `<seu-usuario>.github.io` (o site do fork fica em
    `https://<seu-usuario>.github.io/`).
@@ -78,9 +94,9 @@ Cada Herói validado pode ter a própria página, igual à do site, por um **for
    ```
 
    O `titulo` é um dos títulos da Liga: Recruta, Guardião Iniciante, Guardião Júnior, Guardião Pleno,
-   Guardião Sênior, Mestre da jornada ou Mestre dos Dados (não o nome de uma disciplina). Ele só aparece
-   enquanto a página está «declarada»: quem sobe o título de alguém é só o Cogno, então, assim que a página
-   é validada, o título mostrado passa a ser o do registro (`herois.json`), não o do seu `heroi.json`.
+   Guardião Sênior, Mestre da jornada ou Mestre dos Dados (não o nome de uma disciplina). Ele vale só
+   enquanto a Liga não valida a página: quem sobe o título de alguém é só o Cogno, então, quando a página é
+   validada, o título mostrado é o do registro (`herois.json`), não o do seu `heroi.json`.
 
 3. **Preencha o `mestre.json`** com o seu progresso (é de onde a página o lê, igual ao do Mestre). Na sua
    máquina, com a Jornada instalada e o seu cadastro:
@@ -94,6 +110,16 @@ Cada Herói validado pode ter a própria página, igual à do site, por um **for
    nome de herói vem do `heroi.json`). Troque o `mestre.json` do fork por esse.
 4. **Ligue o GitHub Pages** do fork (Settings → Pages → GitHub Actions). O workflow usa o `heroi.json` quando
    ele existe; sem ele, publica o site normal da Liga.
-5. **Mande o link** (`https://<seu-usuario>.github.io/`) ao Cogno. Quando o seu código estiver no
-   `herois.json` e o `github` do registro for o seu usuário, a sua página mostra **«Herói validado pelo
-   Cogno»**; até lá, **«declarado»**. A galeria passa a apontar para a sua página.
+5. **Mande o link** (`https://<seu-usuario>.github.io/`) ao Cogno. Quando o seu código entrar no
+   `herois.json`, a página passa a mostrar o estado certo (acima). A Galeria só aponta para quem é Herói.
+
+## Como virar Herói
+
+Tudo começa num padrinho. Você entra na Liga pelo [«Entrar na Liga»](https://sudoers-ai.github.io/#/entrar) —
+o certificado de aluno, para começar a Jornada. Para virar Herói você precisa já ser **Guardião** (título 1 ou
+mais) e ter a aprovação do seu padrinho: o Cogno confirma, libera os grupos de curso e responde com o seu
+**código de Herói** (um `BRASAO-`). **O título sobe com a aprovação do seu padrinho e nunca passa o dele.**
+
+No site, em **[Certificado de Herói](https://sudoers-ai.github.io/#/heroi)**, cole esse código: o site confere
+que o código de herói dentro dele é o mesmo do seu cadastro (guardado só no seu navegador) e mostra o seu
+Certificado de Herói (nome de herói, título, padrinho e data), para baixar como imagem.
