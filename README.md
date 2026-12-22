@@ -120,7 +120,7 @@ Passo a passo:
 ## Como virar Herói
 
 Tudo começa num padrinho. Você entra na Liga pelo [«Entrar na Liga»](https://sudoers-ai.github.io/#/entrar) —
-o certificado de aluno, para começar a Jornada. Para virar Herói você precisa já ser **Guardião** (título 1 ou
+o certificado de aluno, para começar a Jornada. Para virar Herói você precisa já ser **Aspirante** (título 1 ou
 mais) e ter a aprovação do seu padrinho: o Cogno confirma, libera os grupos de curso e responde com o seu
 **código de Herói** (um `BRASAO-`). **O título sobe com a aprovação do seu padrinho e nunca passa o dele.**
 
